@@ -1,0 +1,424 @@
+OneSheet.html
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OneSheet - Excel & Google Sheet Merger</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --green-dark: #1e5631;
+      --green: #2e7d32;
+      --green-light: #a5d6a7;
+      --bg-light: #f8faf8;
+      --white: #ffffff;
+      --shadow: rgba(0, 0, 0, 0.1);
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      background-color: var(--bg-light);
+      color: #1b3a2a;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    header {
+      background: var(--green-dark);
+      width: 100%;
+      text-align: center;
+      padding: 30px 0;
+      box-shadow: 0 4px 10px var(--shadow);
+    }
+
+    header h1 {
+      font-size: 32px;
+      margin: 0;
+      color: var(--white);
+      letter-spacing: 1px;
+    }
+
+    header p {
+      margin: 8px 0 0;
+      font-size: 14px;
+      color: #dcedc8;
+    }
+
+    .container {
+      margin-top: 50px;
+      width: 90%;
+      max-width: 750px;
+      background: var(--white);
+      border-radius: 18px;
+      padding: 40px;
+      box-shadow: 0 10px 25px var(--shadow);
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .container:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .upload-box {
+      border: 2px dashed var(--green);
+      border-radius: 14px;
+      padding: 40px 20px;
+      transition: all 0.3s;
+      cursor: pointer;
+      background-color: #f4faf4;
+    }
+
+    .upload-box:hover {
+      background-color: #e8f5e9;
+      border-color: var(--green-dark);
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    .file-list {
+      margin-top: 20px;
+      text-align: left;
+      max-height: 150px;
+      overflow-y: auto;
+      background: #f1f8f4;
+      border-radius: 8px;
+      padding: 10px;
+      border: 1px solid #c8e6c9;
+    }
+
+    .file-list p {
+      margin: 5px 0;
+      font-size: 14px;
+      color: #2e462c;
+    }
+
+    .links-container {
+      margin-top: 25px;
+      text-align: left;
+    }
+
+    .links-container label {
+      font-weight: 600;
+      color: #1b3a2a;
+    }
+
+    .links-container input {
+      width: 80%;
+      margin-bottom: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      transition: border 0.2s;
+    }
+
+    .links-container input:focus {
+      outline: none;
+      border-color: var(--green);
+      box-shadow: 0 0 4px #a5d6a7;
+    }
+
+    .links-container button {
+      padding: 8px 12px;
+      cursor: pointer;
+      border-radius: 6px;
+      border: none;
+      background: var(--green);
+      color: var(--white);
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .links-container button:hover {
+      background: var(--green-dark);
+    }
+
+    .link-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    }
+
+  .link-row input {
+    flex: 1;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    transition: border 0.2s;
+  }
+
+  .link-row input:focus {
+    outline: none;
+    border-color: var(--green);
+    box-shadow: 0 0 4px #a5d6a7;
+  }
+
+ .remove-link {
+    color: #c62828;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.2s;
+  }
+
+  .remove-link:hover {
+    color: #ff5252;
+  }
+
+    button {
+      background: linear-gradient(135deg, #43a047, #2e7d32);
+      border: none;
+      padding: 14px 28px;
+      color: white;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 600;
+      margin-top: 20px;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #66bb6a, #388e3c);
+    }
+
+    #clearBtn {
+      background: linear-gradient(135deg, #ef5350, #c62828);
+    }
+
+    #clearBtn:hover {
+      background: linear-gradient(135deg, #e57373, #d32f2f);
+    }
+
+    .progress-bar {
+      margin-top: 25px;
+      height: 14px;
+      width: 100%;
+      background: #dcedc8;
+      border-radius: 7px;
+      overflow: hidden;
+    }
+
+    .progress {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #66bb6a, #2e7d32);
+      border-radius: 7px;
+      transition: width 1s ease-in-out;
+    }
+
+    .status {
+      margin-top: 18px;
+      font-size: 15px;
+      color: #1b3a2a;
+      font-weight: 600;
+    }
+
+    footer {
+      margin-top: 40px;
+      color: #4c6b58;
+      font-size: 13px;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>OneSheet</h1>
+    <p>Smart Excel & Google Sheet Merger for Recruiters</p>
+  </header>
+
+  <div class="container">
+    <div class="upload-box" id="uploadBox">
+      <p>📁 Click or Drop Your Excel Files</p>
+      <input type="file" id="fileInput" multiple accept=".xlsx, .xls" />
+    </div>
+
+    <div class="file-list" id="fileList"></div>
+<div class="links-container" id="linksContainer">
+  <label>Google Sheet Links:</label>
+  <div class="link-row">
+    <input type="text" class="sheetLink" placeholder="Paste Google Sheet CSV Link" />
+    <span class="remove-link" title="Remove this link">✖</span>
+  </div>
+</div>
+<button id="addLinkBtn">+ Add More Links</button>
+
+    <div>
+      <button id="processBtn">Process Files</button>
+      <button id="clearBtn">Clear</button>
+    </div>
+
+    <div class="progress-bar">
+      <div class="progress" id="progress"></div>
+    </div>
+
+    <p class="status" id="statusMessage">No files or links selected yet.</p>
+
+    <button id="downloadBtn" disabled>⬇️ Download OneSheet</button>
+  </div>
+
+  <footer>© 2025 OneSheet | Built with 💚 for Data Teams</footer>
+
+<script>
+  const fileInput = document.getElementById("fileInput");
+  const uploadBox = document.getElementById("uploadBox");
+  const fileList = document.getElementById("fileList");
+  const processBtn = document.getElementById("processBtn");
+  const clearBtn = document.getElementById("clearBtn");
+  const downloadBtn = document.getElementById("downloadBtn");
+  const progressBar = document.getElementById("progress");
+  const statusMessage = document.getElementById("statusMessage");
+  const linksContainer = document.getElementById("linksContainer");
+  const addLinkBtn = document.getElementById("addLinkBtn");
+
+  let selectedFiles = [];
+
+  // Handle file uploads
+  uploadBox.addEventListener("click", () => fileInput.click());
+  fileInput.addEventListener("change", (e) => {
+    selectedFiles = Array.from(e.target.files);
+    renderFileList();
+  });
+
+  uploadBox.addEventListener("dragover", (e) => {
+    e.preventDefault();
+    uploadBox.style.backgroundColor = "#e1f3e1";
+  });
+
+  uploadBox.addEventListener("dragleave", (e) => {
+    e.preventDefault();
+    uploadBox.style.backgroundColor = "#f4faf4";
+  });
+
+  uploadBox.addEventListener("drop", (e) => {
+    e.preventDefault();
+    selectedFiles = Array.from(e.dataTransfer.files);
+    renderFileList();
+  });
+
+  function renderFileList() {
+    fileList.innerHTML = "";
+    selectedFiles.forEach((file) => {
+      const p = document.createElement("p");
+      p.textContent = "📄 " + file.name;
+      fileList.appendChild(p);
+    });
+    statusMessage.textContent = `${selectedFiles.length} file(s) ready for processing.`;
+  }
+
+  // Function to create a link input row with cancel button
+  function createLinkRow(value = "") {
+    const linkRow = document.createElement("div");
+    linkRow.className = "link-row";
+
+    const input = document.createElement("input");
+    input.type = "text";
+    input.className = "sheetLink";
+    input.placeholder = "Paste Google Sheet CSV Link";
+    input.value = value;
+
+    const removeBtn = document.createElement("span");
+    removeBtn.className = "remove-link";
+    removeBtn.textContent = "✖";
+    removeBtn.title = "Remove this link";
+    removeBtn.addEventListener("click", () => {
+      // prevent removing the last input box
+      if (document.querySelectorAll(".sheetLink").length > 1) {
+        linkRow.remove();
+      } else {
+        input.value = "";
+      }
+    });
+
+    linkRow.appendChild(input);
+    linkRow.appendChild(removeBtn);
+    return linkRow;
+  }
+
+  // Replace existing link input with the new styled one
+  const defaultInput = document.querySelector(".sheetLink");
+  const parentDiv = defaultInput.parentElement;
+  parentDiv.innerHTML = ""; // clear inside linksContainer
+  parentDiv.appendChild(createLinkRow());
+
+  // Add new Google Sheet link input
+  addLinkBtn.addEventListener("click", () => {
+    linksContainer.appendChild(createLinkRow());
+  });
+
+  // Process button click
+  processBtn.addEventListener("click", async () => {
+    const links = Array.from(document.getElementsByClassName("sheetLink"))
+      .map((i) => i.value.trim())
+      .filter((i) => i !== "");
+
+    if (selectedFiles.length === 0 && links.length === 0) {
+      alert("Please upload files or enter at least one Google Sheet link!");
+      return;
+    }
+
+    const formData = new FormData();
+    selectedFiles.forEach((file) => formData.append("files", file));
+    links.forEach((link) => formData.append("links", link));
+
+    statusMessage.textContent = "⏳ Uploading and processing...";
+    progressBar.style.width = "50%";
+
+    try {
+      const response = await fetch("/upload", { method: "POST", body: formData });
+      const data = await response.json();
+
+      if (response.ok) {
+        progressBar.style.width = "100%";
+        statusMessage.textContent = "✅ " + (data.message || "Processing complete!");
+        downloadBtn.disabled = false;
+      } else {
+        progressBar.style.width = "0%";
+        statusMessage.textContent = "❌ " + (data.error || "Merging failed.");
+      }
+    } catch (error) {
+      progressBar.style.width = "0%";
+      statusMessage.textContent = "⚠️ Failed to connect to the server.";
+    }
+  });
+
+  // Download merged file
+  downloadBtn.addEventListener("click", () => (window.location.href = "/download"));
+
+  // Clear all inputs
+  clearBtn.addEventListener("click", () => {
+    selectedFiles = [];
+    fileInput.value = "";
+    fileList.innerHTML = "";
+    document.querySelectorAll(".sheetLink").forEach((el, idx) => {
+      if (idx > 0) el.parentElement.remove();
+      else el.value = "";
+    });
+    statusMessage.textContent = "No files or links selected yet.";
+    progressBar.style.width = "0%";
+    downloadBtn.disabled = true;
+  });
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,6 @@
+Flask
+pandas
+openpyxl
+requests
+psycopg2-binary
+gunicorn
